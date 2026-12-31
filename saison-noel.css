@@ -38,20 +38,52 @@ body.saison-noel.fond-preserve {
     max-width: 100%;
 }
 
-/* 3. Le mot de saison : une ligne, meme typographie, rien d'autre */
+/* Mot de saison : l'esprit RECRE MAGIC — MedievalSharp, or grave, deux etoiles */
 .saison-noel .mot-saison {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    font-style: italic;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #e6d5b8;
-    text-shadow: 1px 1px 0 rgba(0,0,0,0.6);
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.75rem;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #FFE08A;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(0,0,0,0.10));
+    border: 2px solid rgba(255,217,122,0.55);
+    border-radius: 12px;
+    padding: 4px 22px 5px;
+    text-shadow: 2px 2px 0 #3e6b3a, 0 0 14px rgba(255,215,0,0.5);
+    box-shadow: 0 0 18px rgba(255,215,0,0.28), inset 0 0 12px rgba(255,255,255,0.10);
+}
+.saison-noel .mot-saison::before,
+.saison-noel .mot-saison::after {
+    content: '';
+    display: inline-block;
+    width: 68px;
+    height: 38px;
+    vertical-align: middle;
+    background: url('images/roulotte-mini.png') center/contain no-repeat;
+    margin: 0 14px 2px 2px;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.35)) brightness(1.12) saturate(1.1);
+}
+/* La roulotte de gauche regarde vers la droite ; celle de droite est miroir
+   pour qu'elle regarde elle aussi vers le centre. */
+.saison-noel .mot-saison::before { transform: none; }
+.saison-noel .mot-saison::after {
+    transform: scaleX(-1);
+    margin: 0 2px 2px 14px;
 }
 
-/* Mot de saison masque a la demande de Thomas (13 nov 2026) : le medaillon et le reste du decor sont conserves */
-.saison-noel .mot-saison { display: none; }
+/* Petit ornement etoile place a cote de la roulotte : on le garde en pseudo
+   sur un span vide n'est pas possible, alors l'etoile est ajoutee par
+   la fleur du cadre. On ajoute un span .etoile dans le HTML. */
+.saison-noel .mot-saison .etoile {
+    font-size: 0.7em;
+    color: #FFB300;
+    vertical-align: middle;
+    margin: 0 4px;
+    text-shadow: 0 0 8px rgba(255,179,0,0.7);
+}
 
 /* Variante du mot de saison sur fond clair (page L'Ecrin) */
 .saison-noel .mot-saison.sur-clair {

@@ -397,4 +397,30 @@ try{
 }catch(e){go.textContent='Voix indisponible';etat.textContent='Le service vocal ne charge pas. L’ouverture reste disponible sans le son.';}
 window.addEventListener('pagehide',()=>{window.poupifConversation?.endSession().catch(()=>{});});
 </script>
+<div id="confetti-saison" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden"></div>
+<script>
+(function(){
+  var ctn = document.getElementById('confetti-saison');
+  if (!ctn) return;
+  var couleurs = ['#FFB300','#f5d06b','#EC407A','#7CB69F','#D32F2F','#ffffff'];
+  for (var i = 0; i < 60; i++) {
+    var d = document.createElement('div');
+    var w = Math.random()*8+5, h = Math.random()*5+4;
+    d.style.cssText = 'position:absolute;width:'+w+'px;height:'+h+'px;background:'+
+      couleurs[Math.floor(Math.random()*couleurs.length)]+';left:'+(Math.random()*100)+
+      '%;top:-20px;opacity:'+(Math.random()*0.5+0.55)+';border-radius:'+
+      (Math.random()>0.7?'50%':'2px')+';transform:rotate('+(Math.random()*360)+
+      'deg);animation:fall '+(Math.random()*5+7)+'s linear '+(Math.random()*4)+
+      's infinite;';
+    ctn.appendChild(d);
+  }
+  var st = document.createElement('style');
+  st.textContent = '@keyframes fall{0%{transform:translate(0,-20px) rotate(0deg);}'+
+    '25%{transform:translate(10px,25vh) rotate(120deg);}'+
+    '50%{transform:translate(-8px,50vh) rotate(240deg);}'+
+    '75%{transform:translate(10px,75vh) rotate(360deg);}'+
+    '100%{transform:translate(-4px,105vh) rotate(480deg);opacity:0;}}';
+  document.head.appendChild(st);
+})();
+</script>
 </body></html>
