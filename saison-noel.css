@@ -96,4 +96,26 @@ body.saison-noel.fond-preserve {
     .saison-noel .cadre-saison { padding-top: 30px; margin-top: -30px; }
     /* Le parchemin descend un peu pour que le medaillon reste sous la barre de navigation */
     .saison-noel .parchment-wrapper { margin-top: 40px; }
+    /* Le badge tient sur une ligne sur telephone : roulottes et etoiles
+       reduites, texte un peu plus petit, pas de debordement du cadre. */
+    .saison-noel .mot-saison {
+        display: block;              /* centre le badge sur toute la largeur */
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.15rem;
+        letter-spacing: 1px;
+        padding: 3px 10px 4px;
+        margin-top: 0.6rem;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+    .saison-noel .mot-saison::before,
+    .saison-noel .mot-saison::after {
+        width: 34px;
+        height: 20px;
+        margin: 0 6px 1px 1px;
+    }
+    .saison-noel .mot-saison::after { margin: 0 1px 1px 6px; }
+    .saison-noel .mot-saison .etoile { font-size: 0.7em; margin: 0 2px; }
 }
